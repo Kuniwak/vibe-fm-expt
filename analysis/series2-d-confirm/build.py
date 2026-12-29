@@ -7,7 +7,6 @@ runs/ is not tracked; this script and its output are.
 """
 import json
 import pathlib
-import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

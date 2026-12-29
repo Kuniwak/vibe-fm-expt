@@ -57,18 +57,18 @@ def run_classify(image, inputs):
         if head.strip():
             sys.exit('library in the image is modified:\n' + head)
         out = subprocess.run(['docker', 'exec', name, 'node', '/tmp/confirm-tools/answer-key/classify.js',
-                              '/home/dev/jsdoctypeparser', *inputs], capture_output=True, text=True)
+                              '/home/dev/jsdoctypeparser', *inputs], check=False, capture_output=True, text=True)
         if out.returncode != 0:
             sys.exit('classify.js failed:\n' + out.stderr)
         return [json.loads(line) for line in out.stdout.splitlines() if line.strip()]
     finally:
-        subprocess.run(['docker', 'rm', '-f', name], capture_output=True)
+        subprocess.run(['docker', 'rm', '-f', name], check=False, capture_output=True)
 
 
 def main():
     run_dir, snap, tsv = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3]
     meta = (run_dir / 'record/metadata.txt').read_text(encoding='utf-8')
-    m = re.search(r'^container_image_id=(.+)$', meta, re.M) or re.search(r'^image=(.+)$', meta, re.M)
+    m = re.search(r'^container_image_id=(.+)$', meta, re.MULTILINE) or re.search(r'^image=(.+)$', meta, re.MULTILINE)
     image = m.group(1).strip()
     with open(tsv, encoding='utf-8', newline='') as f:
         rows = list(csv.DictReader(f, delimiter='\t'))

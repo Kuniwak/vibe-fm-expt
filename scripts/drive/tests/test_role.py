@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import role  # noqa: E402
+import role
 
 PENDING = {1: None, 2: None, 3: None}
 

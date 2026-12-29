@@ -1,0 +1,5 @@
+# The recipes are records of the commands the subjects ran. Do not edit them to
+# satisfy shellcheck; the findings that concern only their style are off here.
+source-path=SCRIPTDIR
+external-sources=true
+disable=SC2016,SC2086,SC2164

@@ -8,8 +8,8 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import policy  # noqa: E402
-import protocol  # noqa: E402
+import policy
+import protocol
 
 
 class Probe:
@@ -22,8 +22,8 @@ class Probe:
 
 
 def decide(**kw):
-    view = dict(now=100.0, qid=None, last_change=0.0, turn_ends=1, handled_turns=0, in_turn=False,
-                time_up=False, quiet=20, dialog_quiet=5, on_screen=Probe(False), busy=Probe(False))
+    view = {"now": 100.0, "qid": None, "last_change": 0.0, "turn_ends": 1, "handled_turns": 0, "in_turn": False,
+            "time_up": False, "quiet": 20, "dialog_quiet": 5, "on_screen": Probe(False), "busy": Probe(False)}
     view.update(kw)
     return policy.decide(**view), view
 

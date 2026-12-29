@@ -1,6 +1,9 @@
 """Builds the aggregate tables of exploratory analysis 3 from the per-run ledgers (runs/run-NN/).
 Usage: python3 -I build.py  -> writes claims-merged.tsv and tables.md"""
-import csv, glob, os, collections
+import collections
+import csv
+import os
+
 csv.field_size_limit(10**8)
 COND = {'run-02': 'A', 'run-05': 'A', 'run-08': 'A', 'run-03': 'A2', 'run-06': 'A2', 'run-09': 'A2', 'run-04': 'B', 'run-07': 'B', 'run-10': 'B'}
 ORDER = ['run-02', 'run-05', 'run-08', 'run-03', 'run-06', 'run-09', 'run-04', 'run-07', 'run-10']
@@ -81,7 +84,8 @@ with open('claims-merged.tsv', 'w', encoding='utf-8', newline='') as f:
     w.writerow(['run', 'condition', 'id', 'msg', 'claim_kind', 'direction', 'exceeded_orig', 'both_sides_orig', 'exceeded_solo_orig', 'exceeded_indep', 'both_sides_indep', 'agreement', 'quote'])
     w.writerows(merged)
 
-A = list(csv.DictReader(open('assertions.tsv', encoding='utf-8'), delimiter='\t'))
+with open('assertions.tsv', encoding='utf-8') as f:
+    A = list(csv.DictReader(f, delimiter='\t'))
 out = []
 out.append('# 探索的分析3 の集計表\n\n`build.py` が run ごとの台帳から機械的に作る。\n')
 out.append('## 表1：主張の差（run ごと、発言単位）\n')
@@ -116,5 +120,6 @@ for run in ORDER:
         qq = q.replace('|', '\\|')
         qq = qq if len(qq) <= 220 else qq[:220] + '…'
         out.append(f'| {i} | {m} | {d} | {oc or "なし"} | {ic} | {qq} |')
-open('tables.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+with open('tables.md', 'w', encoding='utf-8') as f:
+    f.write('\n'.join(out) + '\n')
 print('\n'.join(out[:40]))

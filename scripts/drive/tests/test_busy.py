@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import busy  # noqa: E402
+import busy
 
 PS_IDLE = "      1 claude\n      1 docker-init\n      1 ps\n      1 sh\n      1 sort\n      1 uniq\n"
 PS_SLEEP = PS_IDLE + "      2 sleep\n      1 bash\n"

@@ -11,6 +11,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 # argv[1] == "y": the added runs of preregistration 12.5 (s2-y), tabled apart from s2-d (run-27..32)
 import sys
+
 ADDED = len(sys.argv) > 1 and sys.argv[1] == "y"
 RUNS = [f"run-{n}" for n in ((39, 40, 41, 43, 44, 45) if ADDED else range(27, 33))]
 GAPS = ["gap_object", "gap_oracle", "gap_range", "gap_assumption"]

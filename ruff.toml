@@ -1,0 +1,3 @@
+[lint.per-file-ignores]
+# Fixtures shared by the tests of a class; no test changes them.
+"test_*.py" = ["RUF012"]

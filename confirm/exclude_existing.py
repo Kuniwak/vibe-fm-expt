@@ -46,7 +46,7 @@ def block_title(block):
             parts.append(line.strip())
             if line.rstrip().endswith(':'):
                 break
-    parts[-1] = parts[-1][:-1] if parts[-1].endswith(':') else parts[-1]
+    parts[-1] = parts[-1].removesuffix(':')
     return ' '.join(parts)
 
 

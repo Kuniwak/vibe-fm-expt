@@ -115,6 +115,7 @@ rc=$?
 set -e
 wd_kids=$(pgrep -P "$WATCHDOG" || true)   # the sleep; killed after its shell so the shell cannot go on
 kill "$WATCHDOG" 2>/dev/null || true
+# shellcheck disable=SC2086  # split the list into words on purpose
 [ -z "$wd_kids" ] || kill $wd_kids 2>/dev/null || true
 net_down "$OPNET"
 {
