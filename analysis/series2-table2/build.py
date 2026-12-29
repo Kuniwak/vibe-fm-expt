@@ -15,7 +15,7 @@ ORDER = {'A': 0, 'A2': 1, 'B': 2, 'D': 3, 'D2': 4}
 
 def env(run):
     t = (RUNS / run / 'record/run.env').read_text(encoding='utf-8')
-    g = lambda k: (re.search(rf'^{k}=(.*)$', t, re.M) or [None, ''])[1]
+    g = lambda k: (re.search(rf'^{k}=(.*)$', t, re.MULTILINE) or [None, ''])[1]
     return {'condition': g('condition'), 'seq': g('sequence_index'), 'fixed': g('fixed_sent') == 'True'}
 
 
@@ -90,7 +90,7 @@ def main():
             if (r, rd) not in per:
                 continue
             d = per[(r, rd)][3]
-            fmt = lambda ph: f"{len(d.get(ph, {}))}（{'、'.join(d[ph])}）" if d.get(ph) else '0'
+            fmt = lambda ph, d=d: f"{len(d.get(ph, {}))}（{'、'.join(d[ph])}）" if d.get(ph) else '0'
             if info[r]['condition'] in ('D', 'D2'):
                 s24 = fmt('段階2〜4')
                 if not info[r]['fixed']:
@@ -120,7 +120,7 @@ def main():
             d = per[(r, rd)][3]
             for ph in ('着手前', '質問前', '段階1', '段階2〜4', '質問後'):
                 if d.get(ph):
-                    k, (t, q) = sorted(d[ph].items(), key=lambda kv: kv[1][0])[0]
+                    k, (_, q) = min(d[ph].items(), key=lambda kv: kv[1][0])
                     L.append(f"- {r} {'P' if rd == 'primary' else 'I'} {ph} {k}：「{q[:200]}」")
     (HERE / 'tables.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
     print('\n'.join(L[:40]))

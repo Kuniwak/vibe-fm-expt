@@ -35,13 +35,13 @@ import time
 from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import busy  # noqa: E402
-import dialog  # noqa: E402
-import policy  # noqa: E402
-import protocol  # noqa: E402
-import role  # noqa: E402
-import screen  # noqa: E402
-from transcript import Transcript  # noqa: E402
+import busy
+import dialog
+import policy
+import protocol
+import role
+import screen
+from transcript import Transcript
 
 ROWS, COLS = 50, 200
 QUIET_SECS = 20          # transcript and processes must be quiet this long before acting

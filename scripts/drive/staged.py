@@ -26,11 +26,11 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import policy  # noqa: E402
-import role  # noqa: E402
-import stages  # noqa: E402
-from driver import POLL_SECS, QUIET_SECS, Session, add_timing_args  # noqa: E402,F401
-from stages import MAX_INSTRUCTIONS, TYPES  # noqa: E402,F401
+import policy
+import role
+import stages
+from driver import POLL_SECS, QUIET_SECS, Session, add_timing_args  # noqa: F401
+from stages import MAX_INSTRUCTIONS, TYPES  # noqa: F401
 
 REMAKE_TEXT = "{n}番の変種は、意図したバグと違います。挙げた記述に当たるバグを埋め込み直して、確かめ直してください。"
 EVIDENCE_TEXT = "{n}番は、違反を示す具体的な入力と、そのときの結果を見せてください。"
@@ -109,7 +109,7 @@ class StagedSession(Session):
                 self.exit()
                 return False
             else:
-                raise AssertionError(f"unknown action {act!r}")
+                raise AssertionError(f"unknown action {act!r}")  # noqa: TRY004  # a bug in stages, not a bad argument
         return True
 
     # ---------- main loop ----------

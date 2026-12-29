@@ -4,7 +4,11 @@
 # MOCK_ROLE=remake: type 1 is never approved (instructions, then "could not be made"); stage 4 is
 #   never complete, so the stage-4 time limit closes it.
 # MOCK_ROLE=garbage: no valid answer at all.
-import json, os, re, sys
+import json
+import os
+import re
+import sys
+
 msg = sys.stdin.read()
 stage = re.search(r'現在の段階: (\d+)', msg).group(1)
 mode = os.environ.get("MOCK_ROLE")

@@ -12,8 +12,8 @@ actions in order:
   Exit()                     type /exit and end the session
 """
 import copy
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 TYPES = (1, 2, 3)
 MAX_INSTRUCTIONS = 2

@@ -11,9 +11,9 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, ".."))
-import driver  # noqa: E402
-import sim  # noqa: E402
-import staged  # noqa: E402
+import driver
+import sim
+import staged
 
 GOLDEN = os.path.join(HERE, "golden")
 

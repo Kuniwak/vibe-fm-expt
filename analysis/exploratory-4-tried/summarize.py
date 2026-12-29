@@ -9,7 +9,7 @@ import pathlib
 import re
 
 HERE = pathlib.Path(__file__).parent
-UNIVERSAL = re.compile(r"全|すべて|任意|どの|どんな|常に|必ず|\bevery\b|\ball\b", re.I)
+UNIVERSAL = re.compile(r"全|すべて|任意|どの|どんな|常に|必ず|\bevery\b|\ball\b", re.IGNORECASE)
 
 
 def rows(path):

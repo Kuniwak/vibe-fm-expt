@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import exclude_existing as X  # noqa: E402
+import exclude_existing as X
 
 TITLES = {
     'Parser Tuple types should return a tuple type node when "[A, ...]" arrived',

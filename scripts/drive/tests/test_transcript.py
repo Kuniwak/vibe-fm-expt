@@ -9,7 +9,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from transcript import Transcript  # noqa: E402
+from transcript import Transcript
 
 
 def j(*records):

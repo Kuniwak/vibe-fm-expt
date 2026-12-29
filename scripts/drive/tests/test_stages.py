@@ -8,8 +8,8 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import stages  # noqa: E402
-from stages import Exit, FileText, MarkTime, Record, Send, Snapshot, StartClock, State  # noqa: E402
+import stages
+from stages import Exit, FileText, MarkTime, Record, Send, Snapshot, StartClock, State
 
 CFG = stages.Config(reply="お任せします", fixed="最後の問い", remake_text="{n}番を作り直して",
                     evidence_text="{n}番の証拠を", read={"done": "まとめて", "timeup": "時間です。まとめて"}.get)

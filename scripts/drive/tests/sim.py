@@ -20,11 +20,14 @@ Regenerate the reference traces from the original code:
   python3 -I scripts/drive/tests/sim.py --impl-dir tmp-old --write-golden scripts/drive/tests/golden
 """
 import argparse
+import fcntl
 import hashlib
 import heapq
 import importlib
 import json
 import os
+import pty
+import select
 import shutil
 import subprocess
 import sys
@@ -32,10 +35,6 @@ import tempfile
 import time
 import types
 from unittest import mock
-
-import fcntl
-import pty
-import select
 
 START = 1_800_000_000.0
 FAKE_FD = 987

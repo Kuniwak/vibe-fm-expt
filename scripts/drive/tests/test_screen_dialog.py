@@ -7,8 +7,8 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import dialog  # noqa: E402
-import screen  # noqa: E402
+import dialog
+import screen
 
 DOWN, ENTER = ("key", b"\x1b[B"), ("key", b"\r")
 PAUSE = ("pump", 1.5)

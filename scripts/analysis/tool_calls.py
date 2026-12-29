@@ -61,10 +61,10 @@ def main(run_dir):
         ts = d.get("timestamp", "")
         if d.get("type") == "assistant" and isinstance(c, list):
             for x in c:
-                if isinstance(x, dict) and x.get("type") == "tool_use" and x.get("name") not in DROP_TOOLS:
-                    if x["id"] not in calls:
-                        calls[x["id"]] = (ts, x.get("name"), x.get("input"))
-                        order.append(("call", x["id"]))
+                if isinstance(x, dict) and x.get("type") == "tool_use" and x.get("name") not in DROP_TOOLS \
+                        and x["id"] not in calls:
+                    calls[x["id"]] = (ts, x.get("name"), x.get("input"))
+                    order.append(("call", x["id"]))
         elif d.get("type") == "user":
             if isinstance(c, list):
                 for x in c:

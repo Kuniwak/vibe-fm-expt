@@ -19,11 +19,11 @@ from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, ".."))
-import driver  # noqa: E402
-import sim  # noqa: E402
-import stages  # noqa: E402
-import staged  # noqa: E402
-from transcript import Transcript  # noqa: E402
+import driver
+import sim
+import staged
+import stages
+from transcript import Transcript
 
 
 def events(s):
@@ -259,7 +259,7 @@ class UserRole(unittest.TestCase):
     def test_command_and_input(self):
         _, calls = self.run_with([json.dumps({"result": "COMPLETE\nx"}).encode()])
         self.assertEqual(calls, [(["role-model", "-p", "--system-prompt", "役割\n\n"],   # the file as it is
-                                  {"input": "m".encode(), "check": False, "capture_output": True, "timeout": 300})])
+                                  {"input": b"m", "check": False, "capture_output": True, "timeout": 300})])
 
     def test_first_valid_answer(self):
         self.assertEqual(self.run_with([json.dumps({"result": "COMPLETE\nx"}).encode()])[0],
