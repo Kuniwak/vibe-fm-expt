@@ -17,4 +17,4 @@ packages:
 - name: rhysd/actionlint@v1.7.12
 - name: suzuki-shunsuke/ghalint@v1.6.0
 - name: astral-sh/ruff@0.17.3
-- name: zizmorcore/zizmor@v1.31.1
+- name: zizmorcore/zizmor@v1.33.1
