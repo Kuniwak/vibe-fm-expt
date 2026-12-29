@@ -23,11 +23,13 @@ python3 -I -W ignore -m unittest discover -s scripts/drive/tests >/dev/null 2>&1
 
 session() {  # name prompt mock-mode timeout-unit-secs [stage-dir]
   local before after
+  # shellcheck disable=SC2012  # the harness names these directories test-NN
   before=$(ls -d runs/_test/test-* 2>/dev/null | sort | tail -1)
   TEST_BUSY_GRACE_SECS="${TEST_BUSY_GRACE_SECS:-600}" COND=TEST OFF_PROTOCOL=1 MODEL=claude-opus-5-5 PROMPT_FILE="$D/$2" TEST_STAGE_DIR="$D/${5:-stage}" \
     TEST_STAGE4_MINUTES="${STAGE4_MIN:-2}" TEST_TIMEOUT_UNIT_SECS="$4" MOCK_ROLE="$3" \
     OPCMD_OVERRIDE="[\"python3\", \"-I\", \"$PWD/$D/mock_role.py\"]" \
     scripts/run-staged.sh > "runs/_test/prepilot-$1.log" 2>&1
+  # shellcheck disable=SC2012
   after=$(ls -d runs/_test/test-* | sort | tail -1)
   [ "$after" != "$before" ] || { echo "  FAIL no session directory"; fail=1; return 1; }
   R="$after/record"; echo "  ($after)"
